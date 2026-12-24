@@ -1,0 +1,20 @@
+{
+ "id": "werpslice-dt",
+ "version": "0.2",
+ "title": "WERPSLICE",
+ "category": "Machines",
+ "license": "GPL-3.0-or-later",
+ "author": "Robbie",
+ "description": "WERPSLICE for the Digitakt mk1: an SRC machine that stretches a loop to the tempo as WERP does, with the SLICE machine's slice grid. A trig plays from the slice SLIC picks (or the note picks, at NOTE), LEN slices long, in time. GRID cuts the loop into 4-64 even slices. One page: TUNE MODE SLIC SAMP LEN GRID BARS LEV. Machine 42. For OS 1.54; needs core 3.0 and machine-pages.",
+ "device": "digitakt-mk1",
+ "os": "1.54",
+ "sources": ["werpslice.c", "werpslice.s"],
+ "cflags": ["-Os", "-fno-tree-loop-distribute-patterns"],
+ "machines": [{"id": 42, "descriptor": "werpslice_machine"}],
+ "requires": ["core", "machine-pages"],
+ "resources": {"core": "3.0"},
+ "sites": [
+  {"addr": "0x400ece8e", "stock": "4fefffc4202f0048", "op": "jmp", "target": "ws_update"},
+  {"addr": "0x40074ebe", "stock": "4fefffec48d7007c", "op": "jmp", "target": "ws_seg"}
+ ]
+}
